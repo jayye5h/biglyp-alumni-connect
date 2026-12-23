@@ -1,0 +1,29 @@
+{
+  "name": "alumni-connect",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w apps/api\" \"npm run dev -w apps/web\"",
+    "dev:api": "npm run dev -w apps/api",
+    "dev:web": "npm run dev -w apps/web",
+    "build": "npm run build -w apps/api && npm run build -w apps/web",
+    "db:generate": "npm run db:generate -w apps/api",
+    "db:migrate:local": "npm run db:migrate:local -w apps/api",
+    "db:migrate:remote": "npm run db:migrate:remote -w apps/api",
+    "db:seed:local": "npm run db:seed:local -w apps/api",
+    "db:seed:remote": "npm run db:seed:remote -w apps/api",
+    "deploy:api": "npm run cf:deploy -w apps/api",
+    "deploy:web": "npm run cf:deploy -w apps/web",
+    "lint": "eslint . --ext .ts,.tsx",
+    "clean": "node -e \"const fs=require('fs');['apps/api/dist','apps/web/dist','apps/web/.next','apps/web/.open-next','node_modules/.cache'].forEach(p=>fs.rmSync(p,{recursive:true,force:true}))\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.0",
+    "@types/node": "^22.0.0",
+    "eslint": "^9.15.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

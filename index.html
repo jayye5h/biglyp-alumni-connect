@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alumni Connect — IIT Delhi Preview</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+:root{color-scheme:light;
+  --bg:#E4EAF4;--card:#fff;--ink:#1A2744;--mut:#5F7194;--line:#C8D3E8;
+  --p:#2D3F6E;--p2:#1E2D52;--p3:#4A6199;--pl:#E0E7F5;
+  --t1:#EDF1F9;--t2:#D8E0EF;
+  --violet:#6366F1;--violetl:#EEF2FF;
+  --ok:#16A34A;--okl:#DCFCE7;--warn:#CA8A04;--warnl:#FEF9C3;--bad:#DC2626;--badl:#FEE2E2;
+  --orange:#F59E0B;--orangel:#FEF3C7;--purple:#7C3AED;--purplel:#EDE9FE;--green:#16A34A;--greenl:#DCFCE7;
+  --coral:#E8738A;--corall:#FDE8EC;--blue:#4A6199;--bluel:#E0E7F5;--teal:#14B8A6;--teall:#CCFBF1;
+  --steel:#8BA0C4;--steell:#D8E0EF;
+  --sh:0 1px 3px rgba(29,47,80,.06),0 4px 16px rgba(29,47,80,.05);--sh2:0 8px 32px rgba(29,47,80,.10);--sh3:0 2px 8px rgba(29,47,80,.08);
+  --r:14px;--side:260px}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 "Inter","Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter";line-height:1.15;margin:0;letter-spacing:-.025em;color:var(--ink)}
+h1{font-size:clamp(26px,3.2vw,36px);font-weight:800;text-wrap:balance}
+h2{font-size:17px;font-weight:700;margin-bottom:12px}
+h3{font-size:15px;font-weight:700}
+p{margin:0 0 10px}a{color:var(--p);font-weight:600;text-decoration:none;cursor:pointer}
+button,input,select,textarea{font-family:inherit}
+
+/* preview switcher */
+.preview-bar{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);color:var(--ink);padding:7px 20px;display:flex;align-items:center;gap:8px;font:600 13px "Inter",sans-serif;overflow-x:auto}
+.preview-bar b{font-size:14px;font-weight:800;color:var(--p);margin-right:12px;letter-spacing:-.01em;white-space:nowrap}
+.preview-bar button{background:var(--t1);border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:5px 12px;font:600 12.5px "Inter";cursor:pointer;white-space:nowrap;transition:all .15s}
+.preview-bar button:hover{background:var(--pl);color:var(--p);border-color:var(--p3)}
+.preview-bar button.active{background:var(--p);border-color:var(--p);color:#fff}
+.screen{display:none}.screen.active{display:block}
+body{padding-top:46px}
+
+/* app frame */
+.app{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:calc(100vh - 46px)}
+.side{position:sticky;top:46px;height:calc(100vh - 46px);overflow-y:auto;background:#fff;border-right:1px solid var(--line);padding:18px 14px 18px;display:flex;flex-direction:column;gap:4px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.side-logo{display:flex;align-items:center;gap:11px;padding:4px 6px 14px;text-decoration:none;border-bottom:1px solid var(--line);margin-bottom:8px}
+.side-logo img.logo-img{width:38px;height:38px;border-radius:10px;object-fit:contain;background:#fff;border:1px solid var(--line)}
+.side-logo b{display:block;font-size:14px;font-weight:800;line-height:1.15;color:var(--ink)}
+.side-logo small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--p);text-transform:uppercase}
+.mono{display:grid;place-items:center;background:var(--p);color:#fff;font-weight:800;border-radius:10px;flex:none;width:38px;height:38px;font-size:12px;letter-spacing:.04em}
+.inst{background:var(--t1);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:6px}
+.inst .k{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.inst b{display:block;font-size:13px;font-weight:700;margin-top:2px;line-height:1.25;color:var(--ink)}
+.inst i{display:block;color:var(--mut);margin-top:3px;font-style:italic;font-size:12px}
+.side-group{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:12px 10px 3px}
+.side-nav{display:flex;flex-direction:column;gap:1px}
+.side-link{display:flex;align-items:center;gap:9px;color:var(--mut);text-decoration:none;font-weight:600;font-size:13.5px;padding:8px 11px;border-radius:9px;min-height:38px;cursor:pointer;transition:all .15s}
+.side-link:hover{background:var(--t1);color:var(--ink)}
+.side-link.on{background:var(--pl);color:var(--p);font-weight:700}
+.side-link .badge{margin-left:auto;background:var(--p);color:#fff;border-radius:99px;font-size:11px;font-weight:700;padding:1px 7px;min-width:20px;text-align:center}
+.side-user{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;gap:5px 9px}
+.side-user .av{width:36px;height:36px;font-size:12px}
+.side-user b{display:block;font-size:13px;line-height:1.2;color:var(--ink)}
+.side-user span{font-size:11.5px;color:var(--mut)}
+.side-user button{grid-column:1/-1;width:100%;background:var(--t1);color:var(--mut);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-weight:600;font-size:12.5px;cursor:pointer;min-height:34px;transition:all .15s}
+.side-user button:hover{background:var(--badl);color:var(--bad);border-color:var(--bad)}
+.content{min-width:0;display:flex;flex-direction:column}
+main{width:100%;max-width:1280px;margin:0 auto;padding:22px clamp(16px,3vw,34px) 48px;flex:1}
+footer{padding:16px clamp(16px,3vw,34px);color:var(--mut);font-size:12.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1280px;margin:0 auto;width:100%;border-top:1px solid var(--line)}
+
+/* hero with building photo */
+.hero{position:relative;overflow:hidden;border-radius:18px;background:var(--p);color:#fff;min-height:220px;box-shadow:var(--sh2)}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22;filter:brightness(.7)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(30,45,82,.92) 0%,rgba(45,63,110,.85) 50%,rgba(74,97,153,.78) 100%)}
+.hero-in{position:relative;z-index:1;padding:26px clamp(22px,3vw,36px) 32px;max-width:min(600px,78%)}
+.hero h1{color:#fff;font-size:clamp(26px,3.4vw,40px);margin-top:10px}
+.hero p{color:rgba(255,255,255,.8);font-size:15px;margin:8px 0 0;font-weight:500}
+.hero .chipline{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 13px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.hero .chip-logo{width:18px;height:18px;border-radius:4px;object-fit:contain;background:#fff}
+.hero .hbtn{display:inline-flex;align-items:center;gap:7px;margin-top:16px;border:0;color:var(--p);border-radius:10px;padding:9px 18px;font-weight:700;text-decoration:none;background:#fff;min-height:40px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:13.5px;transition:all .15s}
+.hero .hbtn:hover{box-shadow:0 6px 20px rgba(0,0,0,.18)}
+
+/* cards */
+.g2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--sh)}
+.soft{background:var(--t1);border-color:var(--line);box-shadow:none}
+.btn{font:600 13.5px "Inter",sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:7px 14px;min-height:38px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:all .15s}
+.btn:hover{border-color:var(--p);color:var(--p)}
+.pri{background:var(--p);border-color:var(--p);color:#fff;box-shadow:0 3px 10px rgba(45,63,110,.25)}
+.pri:hover{background:var(--p2);border-color:var(--p2);color:#fff}
+.sm{min-height:32px;padding:5px 11px;font-size:12.5px;border-radius:7px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.chip{font:600 13px "Inter",sans-serif;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:99px;padding:5px 14px;cursor:pointer;min-height:34px;transition:all .15s}
+.chip.on{background:var(--p);border-color:var(--p);color:#fff}
+.tabs{display:flex;gap:2px;background:var(--t1);border-radius:10px;padding:3px;width:max-content;max-width:100%;margin-bottom:14px;overflow-x:auto;border:1px solid var(--line)}
+.tabs button{border:0;background:none;font:600 13.5px "Inter",sans-serif;color:var(--mut);padding:7px 16px;border-radius:8px;cursor:pointer;min-height:36px;white-space:nowrap;transition:all .15s}
+.tabs button.on{background:var(--card);color:var(--p);box-shadow:var(--sh3);font-weight:700}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;background:var(--t1);color:var(--mut);border-radius:5px;padding:2px 7px;margin:2px 3px 2px 0}
+.pill{font-size:11.5px;font-weight:700;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.p-pending{background:var(--warnl);color:var(--warn)}.p-ok{background:var(--okl);color:var(--ok)}.p-no{background:var(--badl);color:var(--bad)}
+.mut{color:var(--mut);font-size:14px}
+label{display:block;font-weight:600;font-size:13.5px;margin:12px 0 5px;color:var(--mut)}
+input,select,textarea{font:14.5px "Inter",sans-serif;width:100%;padding:9px 13px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);transition:border .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px rgba(45,63,110,.1)}
+textarea{min-height:88px;resize:vertical}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.f1{flex:1 1 200px}
+.empty{padding:24px;text-align:center;color:var(--mut);border:1.5px dashed var(--line);border-radius:14px;font-weight:500}
+.head{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin:4px 0 20px}
+.head p{color:var(--mut);max-width:66ch;margin:6px 0 0;font-weight:500}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:14px;margin:0 0 20px}
+.stat{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh)}
+.stat .lbl{display:block;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);padding-right:44px}
+.stat b{display:block;font:800 28px "Inter",sans-serif;color:var(--ink);margin:6px 0 2px}
+.stat .sico{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:10px;display:grid;place-items:center}
+.stat .sico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.stat::before{content:'';position:absolute;left:0;top:12px;bottom:12px;width:3.5px;border-radius:0 3px 3px 0}
+.stat:nth-child(1)::before{background:var(--p)}
+.stat:nth-child(2)::before{background:var(--violet)}
+.stat:nth-child(3)::before{background:var(--coral)}
+.stat:nth-child(4)::before{background:var(--blue)}
+
+/* todo rows */
+.todo{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:11px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.todo:first-of-type{border-top:0}
+.ico{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:#fff;flex:none}
+.ico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* profile */
+.prof{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 14px "Inter",sans-serif;color:#fff;flex:none}
+.prof .av{width:84px;height:84px;font-size:26px;border:3px solid var(--line)}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin-top:14px;font-size:13.5px}
+.kv span{color:var(--mut);font-weight:500}
+
+/* person row */
+.person{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:11px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}.person:first-child{border-top:0}
+
+/* chat */
+.chat{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);padding:0;overflow:hidden;min-height:400px}
+.th{border-right:1px solid var(--line);overflow:auto}
+.th-item{display:grid;grid-template-columns:40px minmax(0,1fr);gap:9px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:12px;cursor:pointer;font:inherit;transition:all .15s}
+.th-item.on{background:var(--pl)}
+.th-item .av{width:40px;height:40px;font-size:13px}
+.msgs{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;max-height:320px;background:var(--t1)}
+.msg{max-width:78%;padding:9px 13px;border-radius:12px 12px 12px 4px;background:var(--card);border:1px solid var(--line);margin:3px 0;font-size:13.5px}
+.msg.me{background:var(--p);border-color:var(--p);color:#fff;border-radius:12px 12px 4px 12px;align-self:flex-end}
+.msg small{display:block;font-size:11px;opacity:.6;margin-top:2px}
+.send{display:flex;gap:7px;padding:10px;border-top:1px solid var(--line)}
+.send input{flex:1}
+
+/* ev / meetup */
+.ev{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.ev:first-child{border-top:0}
+.date{background:var(--pl);color:var(--p);border-radius:10px;text-align:center;padding:5px 0;line-height:1.15}
+.date b{display:block;font:800 18px "Inter",sans-serif}.date span{font-size:11px;font-weight:700}
+
+/* sign-in */
+.auth{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:calc(100vh - 46px)}
+.auth-art{position:relative;overflow:hidden;min-height:560px}
+.auth-art .art-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.auth-art .art-overlay{position:absolute;inset:0;background:linear-gradient(165deg,rgba(30,45,82,.88) 0%,rgba(45,63,110,.82) 40%,rgba(74,97,153,.72) 100%)}
+.auth-top{position:relative;z-index:2;padding:32px clamp(24px,4vw,48px)}
+.auth-logo{display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);color:var(--ink);border-radius:14px;padding:10px 16px 10px 10px;box-shadow:0 8px 28px rgba(0,0,0,.12)}
+.auth-logo img{width:52px;height:52px;border-radius:10px;object-fit:contain}
+.auth-logo div>b{display:block;font-size:15px;font-weight:800;line-height:1.2;max-width:24ch}
+.auth-logo div>samp{display:block;font-size:11.5px;color:var(--mut);font-weight:600;font-family:inherit}
+.auth-title{font:800 clamp(42px,5.4vw,66px)/.95 "Inter",sans-serif;letter-spacing:-.035em;margin:30px 0 12px;text-shadow:0 2px 0 rgba(0,0,0,.08);color:#fff}
+.auth-top p{color:rgba(255,255,255,.78);font-size:15.5px;font-weight:500;max-width:38ch;margin:0;line-height:1.5}
+.auth-form{position:relative;display:flex;flex-direction:column;justify-content:center;padding:36px clamp(24px,5vw,68px) 56px;background:#fff}
+.auth-form .inner{width:100%;max-width:400px;margin:0 auto}
+.auth-form h1{font-size:clamp(28px,3.2vw,36px)}
+.seg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:20px 0 6px}
+.seg3 button{display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px 6px;font:600 12.5px "Inter",sans-serif;cursor:pointer;min-height:58px;transition:all .15s}
+.seg3 button.on{background:var(--p);border-color:var(--p);color:#fff;box-shadow:0 5px 16px rgba(45,63,110,.3)}
+.uline{border:0;border-bottom:2px solid var(--line);border-radius:0;background:transparent;padding:11px 2px;font-size:15.5px;font-weight:500}
+.uline:focus{border-bottom-color:var(--p);outline:none;box-shadow:none}
+.go{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:22px;background:var(--p);color:#fff;border:0;border-radius:999px;padding:13px 20px;font:700 14.5px "Inter",sans-serif;letter-spacing:.03em;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 20px rgba(45,63,110,.28);min-height:50px;transition:all .15s}
+.go:hover{background:var(--p2);box-shadow:0 8px 26px rgba(45,63,110,.35)}
+
+/* opening card */
+.opp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}.opp:first-child{border-top:0}
+
+/* admin onboarding panel */
+.onboard-panel{margin-top:20px}
+.upload-zone{border:2px dashed var(--line);border-radius:14px;padding:28px 20px;text-align:center;background:var(--t1);cursor:pointer;transition:all .2s;min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.upload-zone:hover{border-color:var(--p3);background:var(--pl)}
+.upload-zone svg{width:40px;height:40px;stroke:var(--steel);stroke-width:1.5;fill:none}
+.upload-zone b{font-size:14px;color:var(--ink)}
+.upload-zone span{font-size:12.5px;color:var(--mut)}
+.preview-thumb{width:100%;border-radius:10px;overflow:hidden;border:1px solid var(--line);margin-top:10px;background:var(--t1)}
+.preview-thumb img{width:100%;display:block}
+.preview-thumb .thumb-info{padding:10px 14px;font-size:12.5px;color:var(--mut);display:flex;justify-content:space-between;align-items:center}
+.preview-thumb .thumb-info b{color:var(--ink);font-size:13px}
+.form-section{margin-bottom:24px}
+.form-section h3{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.form-section h3 .num{width:24px;height:24px;border-radius:7px;background:var(--p);color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center}
+.live-badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--ok);background:var(--okl);border-radius:99px;padding:3px 10px}
+.live-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* responsive */
+@media(max-width:960px){
+  .app{grid-template-columns:minmax(0,1fr)}.side{display:none}
+  .auth{grid-template-columns:minmax(0,1fr)}.auth-art{min-height:340px}
+  .g2{grid-template-columns:minmax(0,1fr)}
+  .chat{grid-template-columns:minmax(0,1fr)}.th{max-height:200px;border-right:0;border-bottom:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+
+<!-- Preview bar -->
+<div class="preview-bar">
+  <b>Alumni Connect</b>
+  <button class="active" onclick="show('sign-in')">Sign In</button>
+  <button onclick="show('student-home')">Student Home</button>
+  <button onclick="show('connect')">Who to Connect</button>
+  <button onclick="show('career')">Career</button>
+  <button onclick="show('chats')">Chats</button>
+  <button onclick="show('alumni-dash')">Alumni Dashboard</button>
+  <button onclick="show('admin-dash')">Admin Dashboard</button>
+  <button onclick="show('admin-onboard')">Admin Onboarding</button>
+</div>
+
+<!-- ===== SIGN IN ===== -->
+<div class="screen active" id="sign-in">
+<div class="auth">
+  <section class="auth-art">
+    <img class="art-bg" src="iitd-building.png" alt="IIT Delhi Campus">
+    <div class="art-overlay"></div>
+    <div class="auth-top">
+      <div class="auth-logo">
+        <img src="iitd-logo.png" alt="IIT Delhi">
+        <div><b>Indian Institute of Technology Delhi</b><samp>Institution of Eminence</samp></div>
+      </div>
+      <div class="auth-title">Alumni<br>Connect</div>
+      <p>One login for students, alumni and staff. Everyone goes straight to their own dashboard.</p>
+    </div>
+  </section>
+  <section class="auth-form">
+    <div class="inner">
+      <h1>Hi there</h1>
+      <p class="mut" style="font-size:14.5px;margin-top:4px">Sign in to continue to Alumni Connect at IIT Delhi.</p>
+      <div class="seg3">
+        <button class="on"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>Student</button>
+        <button><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.6-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.5c2 .7 3.2 2.6 3.5 5.5"/></svg>Alumnus</button>
+        <button><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-5h6v5M9 11h.01M15 11h.01"/></svg>Staff</button>
+      </div>
+      <p class="mut" style="margin-top:10px;font-size:13px">Use your @iitd.ac.in email. New here? Create your profile after the code.</p>
+      <label for="em" style="margin-top:18px">Email</label>
+      <input id="em" class="uline" type="email" placeholder="you@iitd.ac.in">
+      <button class="go">Send sign-in code <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="mut" style="margin-top:16px;font-size:12.5px">Trouble signing in? Ask your institution admin.</p>
+    </div>
+  </section>
+</div>
+</div>
+
+<!-- ===== STUDENT HOME ===== -->
+<div class="screen" id="student-home">
+<div class="app">
+  <aside class="side">
+    <a class="side-logo"><img class="logo-img" src="iitd-logo.png" alt="IIT Delhi"><span><b>IIT Delhi</b><small>Alumni Connect</small></span></a>
+    <div class="inst"><div class="k">Institution</div><b>Indian Institute of Technology Delhi</b><span style="color:var(--mut);font-size:11.5px;display:block;margin-top:2px">Institution of Eminence</span><i>&ldquo;Tamso Ma Jyotirgamaya&rdquo;</i></div>
+    <nav class="side-nav"><div class="side-group">My space</div>
+      <a class="side-link on"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Home</a>
+      <a class="side-link"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.6-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.5c2 .7 3.2 2.6 3.5 5.5"/></svg>Who to connect</a>
+      <a class="side-link"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Chats <span class="badge">2</span></a>
+    </nav>
+    <nav class="side-nav"><div class="side-group">Learning</div>
+      <a class="side-link"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg>Current studies</a>
+      <a class="side-link"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>Further studies</a>
+      <a class="side-link"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 3.5"/><path d="M12 17h.01"/></svg>Doubts</a>
+    </nav>
+    <nav class="side-nav"><div class="side-group">Career &amp; events</div>
+      <a class="side-link"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>Career</a>
+      <a class="side-link"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Meetups</a>
+    </nav>
+    <div class="side-user">
+      <span class="av" style="background:var(--p)">AS</span>
+      <div><b>Arjun Singh</b><span>Student</span></div>
+      <button>Sign out</button>
+    </div>
+  </aside>
+  <div class="content"><main>
+    <section class="hero">
+      <img class="hero-bg" src="iitd-building.png" alt="">
+      <div class="hero-overlay"></div>
+      <div class="hero-in">
+        <span class="chipline"><img class="chip-logo" src="iitd-logo.png" alt=""> IIT Delhi</span>
+        <h1>Good evening, Arjun.</h1>
+        <p>Your profile, your doubts and the openings alumni have shared, all in one place.</p>
+        <a class="hbtn">Find a mentor &rarr;</a>
+      </div>
+    </section>
+    <div class="g2">
+      <div class="card">
+        <div class="prof"><span class="av" style="background:var(--p)">AS</span><div><h2 style="margin:0 0 4px;font-size:20px">Arjun Singh</h2><div class="mut" style="font-size:13px">3rd year &middot; Computer Science & Engg</div></div></div>
+        <div class="kv"><span>Email</span><b>as1230456@iitd.ac.in</b><span>Branch</span><b>Computer Science & Engg</b><span>Year</span><b>3rd year</b><span>LinkedIn</span><b style="color:var(--mut)">Not added</b><span>Goals</span><div><span class="tag">Software</span><span class="tag">Startups</span><span class="tag">MS abroad</span></div></div>
+        <div class="row" style="margin-top:16px"><button class="btn pri">Edit profile</button></div>
+        <p class="mut" style="margin:12px 0 0;font-size:12.5px">Alumni see your name, branch, year and goals only after you contact them. Never your phone, email or CGPA.</p>
+      </div>
+      <div>
+        <div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(12em,1fr))">
+          <div class="stat"><span class="lbl">Doubts posted</span><span class="sico" style="background:var(--purplel);color:var(--purple)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 3.5"/><path d="M12 17h.01"/></svg></span><b>5</b><span class="mut" style="font-size:13px">3 answered</span></div>
+          <div class="stat"><span class="lbl">Openings by alumni</span><span class="sico" style="background:var(--corall);color:var(--coral)"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></span><b>14</b><span class="mut" style="font-size:13px">8 internships &middot; 6 jobs</span></div>
+        </div>
+        <div class="card soft"><h2>Jump to</h2><div class="row"><button class="btn">My doubts</button><button class="btn">See openings</button><button class="btn">Find a mentor</button></div></div>
+      </div>
+    </div>
+  </main>
+  <footer><span>Alumni Connect &middot; Indian Institute of Technology Delhi</span><span>Questions about your data: the institute's grievance officer</span></footer>
+  </div>
+</div>
+</div>
+
+<!-- ===== WHO TO CONNECT ===== -->
+<div class="screen" id="connect">
+<div class="app">
+  <aside class="side">
+    <a class="side-logo"><img class="logo-img" src="iitd-logo.png" alt="IIT Delhi"><span><b>IIT Delhi</b><small>Alumni Connect</small></span></a>
+    <div class="inst"><div class="k">Institution</div><b>Indian Institute of Technology Delhi</b></div>
+    <nav class="side-nav"><div class="side-group">My space</div>
+      <a class="side-link">Home</a><a class="side-link on">Who to connect</a><a class="side-link">Chats <span class="badge">2</span></a>
+    </nav>
+    <div class="side-user"><span class="av" style="background:var(--p)">AS</span><div><b>Arjun Singh</b><span>Student</span></div><button>Sign out</button></div>
+  </aside>
+  <div class="content"><main>
+    <div class="head"><div><h1>Who to connect</h1><p>Say what you need in plain words. We rank alumni whose path fits yours and draft your first message.</p></div></div>
+    <div class="g2">
+      <div>
+        <div class="card soft">
+          <label for="cq" style="margin-top:0">What do you need help with?</label>
+          <textarea id="cq" placeholder="e.g. I like maths but don't enjoy coding. What careers fit, and who should I talk to?"></textarea>
+          <div class="row" style="margin-top:10px"><button class="btn pri">Find people</button><button class="btn">Clear</button></div>
+          <p class="mut" style="margin-top:10px;font-size:12.5px">Try: "civil student, want a PhD in Europe" or "need help preparing for a PM interview".</p>
+        </div>
+        <div class="card" style="margin-top:18px">
+          <div class="row" style="justify-content:space-between"><h2 style="margin:0">Your requests</h2><span class="mut" style="font-size:12.5px">1 of 3 open</span></div>
+          <div style="margin-top:10px">
+            <div style="padding:10px 0;border-top:1px solid var(--line)"><div class="row" style="justify-content:space-between"><b style="font-size:14px">Rohit Malhotra</b><span class="pill p-ok">accepted</span></div><div class="mut" style="font-size:12.5px">Career guidance &middot; MS abroad</div><div class="row" style="margin-top:7px"><button class="btn sm pri">Open chat</button></div></div>
+            <div style="padding:10px 0;border-top:1px solid var(--line)"><div class="row" style="justify-content:space-between"><b style="font-size:14px">Priya Desai</b><span class="pill p-pending">pending</span></div><div class="mut" style="font-size:12.5px">PM interview prep &middot; expires in 5 days</div><div class="row" style="margin-top:7px"><button class="btn sm">Withdraw</button></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>All alumni mentors</h2>
+        <div class="row" style="margin-bottom:8px">
+          <select class="f1"><option>Any branch</option></select>
+          <select class="f1"><option>Any city</option></select>
+          <select class="f1"><option>Any field</option></select>
+        </div>
+        <p class="mut" style="font-size:12.5px">12 alumni</p>
+        <div class="person"><span class="av" style="background:#2A5F8E">RM</span><div><b style="font-size:14px">Rohit Malhotra</b><div class="mut" style="font-size:12.5px">Batch of 2018 &middot; Computer Science</div><div class="mut" style="font-size:12.5px">VP Engineering &middot; Zomato &middot; Bangalore</div><div><span class="tag">System design</span><span class="tag">Startups</span></div></div><button class="btn sm pri">Request</button></div>
+        <div class="person"><span class="av" style="background:var(--violet)">KB</span><div><b style="font-size:14px">Karan Bhatia</b><div class="mut" style="font-size:12.5px">Batch of 2015 &middot; Electrical Engg</div><div class="mut" style="font-size:12.5px">Quant Researcher &middot; Citadel &middot; London</div><div><span class="tag">Quant</span><span class="tag">Finance</span></div></div><button class="btn sm pri">Request</button></div>
+        <div class="person"><span class="av" style="background:var(--coral)">PD</span><div><b style="font-size:14px">Priya Desai</b><div class="mut" style="font-size:12.5px">Batch of 2020 &middot; Mathematics & Computing</div><div class="mut" style="font-size:12.5px">Product Manager &middot; Google &middot; Hyderabad</div><div><span class="tag">Product</span><span class="tag">Tech strategy</span></div></div><button class="btn sm pri">Request</button></div>
+      </div>
+    </div>
+  </main></div>
+</div>
+</div>
+
+<!-- ===== CAREER ===== -->
+<div class="screen" id="career">
+<div class="app">
+  <aside class="side">
+    <a class="side-logo"><img class="logo-img" src="iitd-logo.png" alt="IIT Delhi"><span><b>IIT Delhi</b><small>Alumni Connect</small></span></a>
+    <div class="inst"><div class="k">Institution</div><b>Indian Institute of Technology Delhi</b></div>
+    <nav class="side-nav"><div class="side-group">Career &amp; events</div>
+      <a class="side-link on">Career</a><a class="side-link">Meetups</a>
+    </nav>
+    <div class="side-user"><span class="av" style="background:var(--p)">AS</span><div><b>Arjun Singh</b><span>Student</span></div><button>Sign out</button></div>
+  </aside>
+  <div class="content"><main>
+    <div class="head"><div><h1>Career</h1><p>Internships and jobs posted by IIT Delhi alumni. Read the details and apply the way each post describes.</p></div></div>
+    <div class="tabs"><button class="on">Internships &middot; 8</button><button>Jobs &middot; 6</button></div>
+    <div class="chips"><button class="chip on">All fields</button><button class="chip">Software</button><button class="chip">Data science</button><button class="chip">Consulting</button><button class="chip">Finance</button><button class="chip">Core engineering</button></div>
+    <div class="card">
+      <div class="opp"><div><b style="font-size:14px">Backend Engineering Intern</b><div class="mut" style="font-size:12.5px">Zomato &middot; Bangalore &middot; Software</div><p style="margin:5px 0 0;font-size:13.5px;color:var(--ink)">Work with the core orders team on microservice architecture. Mentor: a senior engineer from your own department.</p><div class="mut" style="margin-top:4px;font-size:12.5px">Posted by Rohit Malhotra (Batch 2018) &middot; Apply by 15 Jan 2027</div></div><button class="btn sm pri">How to apply</button></div>
+      <div class="opp"><div><b style="font-size:14px">Data Science Intern</b><div class="mut" style="font-size:12.5px">Flipkart &middot; Bangalore &middot; Data science</div><p style="margin:5px 0 0;font-size:13.5px;color:var(--ink)">Supply-chain forecasting. Strong Python and statistics required; ML experience a plus.</p><div class="mut" style="margin-top:4px;font-size:12.5px">Posted by Ananya Rao (Batch 2019) &middot; Apply by 20 Jan 2027</div></div><button class="btn sm pri">How to apply</button></div>
+      <div class="opp"><div><b style="font-size:14px">Strategy Consulting Intern</b><div class="mut" style="font-size:12.5px">McKinsey & Company &middot; Delhi &middot; Consulting</div><p style="margin:5px 0 0;font-size:13.5px;color:var(--ink)">Summer internship for pre-final year students. Case interviews in February.</p><div class="mut" style="margin-top:4px;font-size:12.5px">Posted by Vikram Joshi (Batch 2016) &middot; Apply by 31 Jan 2027</div></div><button class="btn sm pri">How to apply</button></div>
+    </div>
+  </main></div>
+</div>
+</div>
+
+<!-- ===== CHATS ===== -->
+<div class="screen" id="chats">
+<div class="app">
+  <aside class="side">
+    <a class="side-logo"><img class="logo-img" src="iitd-logo.png" alt="IIT Delhi"><span><b>IIT Delhi</b><small>Alumni Connect</small></span></a>
+    <div class="inst"><div class="k">Institution</div><b>Indian Institute of Technology Delhi</b></div>
+    <nav class="side-nav"><div class="side-group">My space</div>
+      <a class="side-link">Home</a><a class="side-link">Who to connect</a><a class="side-link on">Chats <span class="badge">2</span></a>
+    </nav>
+    <div class="side-user"><span class="av" style="background:var(--p)">AS</span><div><b>Arjun Singh</b><span>Student</span></div><button>Sign out</button></div>
+  </aside>
+  <div class="content"><main>
+    <div class="head"><div><h1>Chats</h1></div></div>
+    <div class="card chat">
+      <div class="th">
+        <div class="th-item on"><span class="av" style="background:#2A5F8E">RM</span><div><b style="font-size:13.5px">Rohit Malhotra</b><div class="mut" style="font-size:12.5px">Sure, I'd recommend starting with&hellip;</div></div></div>
+        <div class="th-item"><span class="av" style="background:var(--violet)">KB</span><div><b style="font-size:13.5px">Karan Bhatia</b><div class="mut" style="font-size:12.5px">The interview process at Citadel&hellip;</div></div></div>
+      </div>
+      <div style="display:flex;flex-direction:column">
+        <div style="padding:12px 16px;border-bottom:1px solid var(--line)"><b style="font-size:14px">Rohit Malhotra</b><div class="mut" style="font-size:12.5px">VP Engineering &middot; Zomato &middot; Batch 2018</div></div>
+        <div class="msgs">
+          <div class="msg">Hi Arjun! Happy to help with your system design questions. What specifically are you preparing for?<small>Dec 20, 10:15 AM</small></div>
+          <div class="msg me">Hi Rohit sir! I have an upcoming interview at a startup. They mentioned system design for a food delivery app. Any tips?<small>Dec 20, 10:22 AM</small></div>
+          <div class="msg">Sure, I'd recommend starting with the core entities: users, restaurants, orders, delivery partners. Think about the read/write patterns first.<small>Dec 20, 10:30 AM</small></div>
+          <div class="msg me">That makes sense. Should I also talk about caching and load balancing?<small>Dec 20, 11:05 AM</small></div>
+          <div class="msg">Absolutely. At Zomato we use Redis heavily for menu caching. I'll share some resources that helped our team.<small>Dec 20, 11:12 AM</small></div>
+        </div>
+        <div class="send"><input placeholder="Type a message&hellip;"><button class="btn sm pri">Send</button></div>
+      </div>
+    </div>
+  </main></div>
+</div>
+</div>
+
+<!-- ===== ALUMNI DASHBOARD ===== -->
+<div class="screen" id="alumni-dash">
+<div class="app">
+  <aside class="side">
+    <a class="side-logo"><img class="logo-img" src="iitd-logo.png" alt="IIT Delhi"><span><b>IIT Delhi</b><small>Alumni Connect</small></span></a>
+    <div class="inst"><div class="k">Institution</div><b>Indian Institute of Technology Delhi</b></div>
+    <nav class="side-nav"><div class="side-group">My space</div>
+      <a class="side-link on">Dashboard</a><a class="side-link">Chats <span class="badge">1</span></a>
+    </nav>
+    <nav class="side-nav"><div class="side-group">Give back</div>
+      <a class="side-link">Openings</a><a class="side-link">Meetups</a><a class="side-link">Contribute</a><a class="side-link">Doubts</a>
+    </nav>
+    <div class="side-user"><span class="av" style="background:#2A5F8E">RM</span><div><b>Rohit Malhotra</b><span>Alumnus</span></div><button>Sign out</button></div>
+  </aside>
+  <div class="content"><main>
+    <section class="hero">
+      <img class="hero-bg" src="iitd-building.png" alt="">
+      <div class="hero-overlay"></div>
+      <div class="hero-in">
+        <span class="chipline"><img class="chip-logo" src="iitd-logo.png" alt=""> IIT Delhi</span>
+        <h1>Welcome back, Rohit.</h1>
+        <p>VP Engineering &middot; Zomato &middot; Batch of 2018, Computer Science & Engg</p>
+        <a class="hbtn">Post an opening &rarr;</a>
+      </div>
+    </section>
+    <div class="stats">
+      <div class="stat"><span class="lbl">Requests waiting</span><span class="sico" style="background:var(--pl);color:var(--p)"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.6-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.5c2 .7 3.2 2.6 3.5 5.5"/></svg></span><b>3</b><span class="mut" style="font-size:13px">from students</span></div>
+      <div class="stat"><span class="lbl">Active chats</span><span class="sico" style="background:var(--violetl);color:var(--violet)"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><b>2</b><span class="mut" style="font-size:13px">students you're helping</span></div>
+      <div class="stat"><span class="lbl">Openings posted</span><span class="sico" style="background:var(--corall);color:var(--coral)"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></span><b>4</b><span class="mut" style="font-size:13px">live in Career</span></div>
+      <div class="stat"><span class="lbl">Doubts answered</span><span class="sico" style="background:var(--bluel);color:var(--blue)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 3.5"/><path d="M12 17h.01"/></svg></span><b>11</b><span class="mut" style="font-size:13px">by you</span></div>
+    </div>
+    <div class="g2">
+      <div class="card"><h2>Student requests</h2>
+        <div class="todo"><span class="ico" style="background:var(--p)"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></span><div><b style="font-size:14px">Arjun Singh &middot; 3rd year, CS&E</b><div class="mut" style="font-size:12.5px">System design interview prep &middot; goals: Software, Startups</div><p style="margin:5px 0 0;font-size:13.5px">I have an upcoming interview and would love guidance on system design for distributed systems.</p></div><div class="row"><button class="btn sm pri">Accept</button><button class="btn sm">Decline</button></div></div>
+        <div class="todo"><span class="ico" style="background:var(--violet)"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></span><div><b style="font-size:14px">Meera Kapoor &middot; 2nd year, Math & Computing</b><div class="mut" style="font-size:12.5px">Career advice &middot; goals: Data science, MS abroad</div><p style="margin:5px 0 0;font-size:13.5px">I'm torn between data science and quant finance. Could I learn about your experience?</p></div><div class="row"><button class="btn sm pri">Accept</button><button class="btn sm">Decline</button></div></div>
+      </div>
+      <div>
+        <div class="card"><h2>Doubts in your area</h2>
+          <div class="todo"><span class="ico" style="background:var(--blue)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 3.5"/><path d="M12 17h.01"/></svg></span><div><b style="font-size:14px">How to prepare for FAANG system design rounds?</b><div class="mut" style="font-size:12.5px">Career &middot; 3 answers</div></div><button class="btn sm pri">Answer</button></div>
+          <div class="todo"><span class="ico" style="background:var(--blue)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 3.5"/><path d="M12 17h.01"/></svg></span><div><b style="font-size:14px">Is a startup internship better than a big-company one?</b><div class="mut" style="font-size:12.5px">Career &middot; 1 answer</div></div><button class="btn sm pri">Answer</button></div>
+        </div>
+        <div class="card soft" style="margin-top:18px"><h2>Your upcoming meetups</h2>
+          <div style="padding:8px 0"><b style="font-size:14px">System Design Masterclass</b><br><span class="mut" style="font-size:12.5px">18 Jan 2027, 3:00 PM &middot; IIT Delhi, Lecture Hall Complex &middot; you host</span></div>
+          <div style="padding:8px 0;border-top:1px solid var(--line)"><b style="font-size:14px">Delhi CS Alumni Brunch</b><br><span class="mut" style="font-size:12.5px">25 Jan 2027, 11:00 AM &middot; Connaught Place, Delhi</span></div>
+        </div>
+      </div>
+    </div>
+  </main></div>
+</div>
+</div>
+
+<!-- ===== ADMIN DASHBOARD ===== -->
+<div class="screen" id="admin-dash">
+<div class="app">
+  <aside class="side">
+    <a class="side-logo"><img class="logo-img" src="iitd-logo.png" alt="IIT Delhi"><span><b>IIT Delhi</b><small>Alumni Connect</small></span></a>
+    <div class="inst"><div class="k">Institution</div><b>Indian Institute of Technology Delhi</b></div>
+    <nav class="side-nav"><div class="side-group">Overview</div>
+      <a class="side-link on">Dashboard</a>
+    </nav>
+    <nav class="side-nav"><div class="side-group">Manage</div>
+      <a class="side-link">Verification <span class="badge">4</span></a>
+      <a class="side-link">Meetup approvals <span class="badge">2</span></a>
+      <a class="side-link">Contribute list</a>
+      <a class="side-link">Doubts</a>
+    </nav>
+    <nav class="side-nav"><div class="side-group">Institute</div>
+      <a class="side-link">Branding & photos</a>
+      <a class="side-link">Settings</a>
+    </nav>
+    <div class="side-user"><span class="av" style="background:var(--bad)">AD</span><div><b>Admin User</b><span>IIT administration</span></div><button>Sign out</button></div>
+  </aside>
+  <div class="content"><main>
+    <section class="hero">
+      <img class="hero-bg" src="iitd-building.png" alt="">
+      <div class="hero-overlay"></div>
+      <div class="hero-in">
+        <span class="chipline"><img class="chip-logo" src="iitd-logo.png" alt=""> IIT Delhi &middot; Office of Alumni Affairs</span>
+        <h1>Good day.</h1>
+        <p>Alumni snapshot for today: verifications, meetups and student doubts.</p>
+        <a class="hbtn">Manage branding &rarr;</a>
+      </div>
+    </section>
+    <div class="stats">
+      <div class="stat"><span class="lbl">Verified alumni</span><span class="sico" style="background:var(--pl);color:var(--p)"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.6-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.5c2 .7 3.2 2.6 3.5 5.5"/></svg></span><b>47</b><span class="mut" style="font-size:13px">4 waiting</span></div>
+      <div class="stat"><span class="lbl">Students</span><span class="sico" style="background:var(--violetl);color:var(--violet)"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><b>312</b><span class="mut" style="font-size:13px">signed up</span></div>
+      <div class="stat"><span class="lbl">Openings live</span><span class="sico" style="background:var(--corall);color:var(--coral)"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></span><b>14</b><span class="mut" style="font-size:13px">internships and jobs</span></div>
+      <div class="stat"><span class="lbl">Doubts asked</span><span class="sico" style="background:var(--bluel);color:var(--blue)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 3.5"/><path d="M12 17h.01"/></svg></span><b>89</b><span class="mut" style="font-size:13px">6 unanswered</span></div>
+    </div>
+    <div class="g2">
+      <div class="card"><h2>Do next</h2>
+        <div class="todo"><span class="ico" style="background:var(--p)"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></span><div><b style="font-size:14px">4 alumni waiting for verification</b><div class="mut" style="font-size:12.5px">Check against institute records</div></div><button class="btn sm pri">Review</button></div>
+        <div class="todo"><span class="ico" style="background:var(--violet)"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><div><b style="font-size:14px">2 student meetups to approve</b><div class="mut" style="font-size:12.5px">Students' meetups need your OK before they go live</div></div><button class="btn sm pri">Open</button></div>
+        <div class="todo"><span class="ico" style="background:var(--coral)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 3.5"/><path d="M12 17h.01"/></svg></span><div><b style="font-size:14px">1 sensitive post needs care</b><div class="mut" style="font-size:12.5px">Reach out to the student privately; hide once handled</div></div><button class="btn sm pri">Open</button></div>
+        <div class="todo"><span class="ico" style="background:var(--blue)"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><div><b style="font-size:14px">6 doubts have no answer yet</b><div class="mut" style="font-size:12.5px">Remind alumni whose expertise matches</div></div><button class="btn sm pri">Send reminder</button></div>
+      </div>
+      <div class="card soft"><h2>Contribute list</h2><p class="mut" style="font-size:12.5px">8 items are visible to alumni.</p>
+        <div style="padding:8px 0"><b style="font-size:14px">Laboratory equipment fund</b><br><span class="mut" style="font-size:12.5px">Prof. Sharma &middot; Infrastructure</span></div>
+        <div style="padding:8px 0;border-top:1px solid var(--line)"><b style="font-size:14px">Guest lecture series</b><br><span class="mut" style="font-size:12.5px">Dean's office &middot; Events</span></div>
+        <div style="padding:8px 0;border-top:1px solid var(--line)"><b style="font-size:14px">Student travel grants</b><br><span class="mut" style="font-size:12.5px">Dr. Gupta &middot; Scholarships</span></div>
+        <button class="btn sm" style="margin-top:4px">Manage list</button>
+      </div>
+    </div>
+  </main></div>
+</div>
+</div>
+
+<!-- ===== ADMIN ONBOARDING ===== -->
+<div class="screen" id="admin-onboard">
+<div class="app">
+  <aside class="side">
+    <a class="side-logo"><img class="logo-img" src="iitd-logo.png" alt="IIT Delhi"><span><b>IIT Delhi</b><small>Alumni Connect</small></span></a>
+    <div class="inst"><div class="k">Institution</div><b>Indian Institute of Technology Delhi</b></div>
+    <nav class="side-nav"><div class="side-group">Overview</div>
+      <a class="side-link">Dashboard</a>
+    </nav>
+    <nav class="side-nav"><div class="side-group">Manage</div>
+      <a class="side-link">Verification</a>
+      <a class="side-link">Meetup approvals</a>
+      <a class="side-link">Contribute list</a>
+    </nav>
+    <nav class="side-nav"><div class="side-group">Institute</div>
+      <a class="side-link on">Branding & photos</a>
+      <a class="side-link">Settings</a>
+    </nav>
+    <div class="side-user"><span class="av" style="background:var(--bad)">AD</span><div><b>Admin User</b><span>IIT administration</span></div><button>Sign out</button></div>
+  </aside>
+  <div class="content"><main>
+    <div class="head"><div>
+      <h1>Institute Branding & Photos</h1>
+      <p>Upload your institute's logo and campus building photo. These appear on the sign-in page, sidebar, hero banners and email templates.</p>
+    </div></div>
+
+    <div class="g2">
+      <div>
+        <!-- Logo upload -->
+        <div class="card">
+          <div class="form-section">
+            <h3><span class="num">1</span> Institute Logo</h3>
+            <p class="mut" style="font-size:13px;margin:0 0 14px">Square image, min 200&times;200 px. PNG or SVG with transparent background recommended.</p>
+            <div class="upload-zone">
+              <svg viewBox="0 0 48 48" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="36" height="36" rx="6"/><circle cx="18" cy="20" r="4"/><path d="M6 34l10-10 8 8 6-6 12 12"/></svg>
+              <b>Drop your logo here or click to browse</b>
+              <span>PNG, SVG, JPG &middot; Max 2 MB</span>
+            </div>
+            <div class="preview-thumb" style="margin-top:14px">
+              <div style="padding:20px;display:flex;justify-content:center;background:#fff"><img src="iitd-logo.png" alt="IIT Delhi Logo" style="width:120px;height:120px;object-fit:contain"></div>
+              <div class="thumb-info"><div><b>iitd-logo.png</b><br>Uploaded just now</div><span class="live-badge">Live</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Building photo upload -->
+        <div class="card" style="margin-top:18px">
+          <div class="form-section">
+            <h3><span class="num">2</span> Campus Building Photo</h3>
+            <p class="mut" style="font-size:13px;margin:0 0 14px">Landscape photo, min 1200&times;600 px. Used as the hero background on sign-in and dashboard pages.</p>
+            <div class="upload-zone">
+              <svg viewBox="0 0 48 48" stroke-linecap="round" stroke-linejoin="round"><path d="M4 36V14a4 4 0 014-4h32a4 4 0 014 4v22a4 4 0 01-4 4H8a4 4 0 01-4-4z"/><path d="M4 32l12-10 8 7 8-6 12 9"/><circle cx="34" cy="18" r="3"/></svg>
+              <b>Drop your campus photo here or click to browse</b>
+              <span>JPG, PNG &middot; Max 5 MB</span>
+            </div>
+            <div class="preview-thumb" style="margin-top:14px">
+              <img src="iitd-building.png" alt="IIT Delhi Campus" style="width:100%;height:200px;object-fit:cover">
+              <div class="thumb-info"><div><b>iitd-campus-main.jpg</b><br>Uploaded just now</div><span class="live-badge">Live</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right side: Institute details & live preview -->
+      <div>
+        <div class="card">
+          <div class="form-section">
+            <h3><span class="num">3</span> Institute Details</h3>
+            <label>Institute Name</label>
+            <input type="text" value="Indian Institute of Technology Delhi">
+            <label>Short Name</label>
+            <input type="text" value="IIT Delhi">
+            <label>Abbreviation (for monogram)</label>
+            <input type="text" value="IITD" style="max-width:120px">
+            <label>Accreditation / Tag Line</label>
+            <input type="text" value="Institution of Eminence">
+            <label>Motto</label>
+            <input type="text" value="Tamso Ma Jyotirgamaya">
+            <label>Email Domain</label>
+            <input type="text" value="@iitd.ac.in" style="max-width:200px">
+          </div>
+        </div>
+
+        <!-- Live preview card -->
+        <div class="card" style="margin-top:18px">
+          <h2 style="display:flex;align-items:center;gap:8px">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--p)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/></svg>
+            Live Preview
+          </h2>
+          <p class="mut" style="font-size:12.5px;margin:0 0 14px">How your branding appears across the platform.</p>
+
+          <!-- Mini sign-in preview -->
+          <div style="border-radius:12px;overflow:hidden;border:1px solid var(--line);margin-bottom:14px">
+            <div style="position:relative;height:140px;overflow:hidden">
+              <img src="iitd-building.png" alt="" style="width:100%;height:100%;object-fit:cover;opacity:.25;filter:brightness(.6)">
+              <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(30,45,82,.88),rgba(74,97,153,.72))"></div>
+              <div style="position:absolute;top:14px;left:14px;z-index:1;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.92);border-radius:8px;padding:6px 10px 6px 6px">
+                <img src="iitd-logo.png" alt="" style="width:28px;height:28px;border-radius:5px;object-fit:contain">
+                <div><b style="font-size:11px;line-height:1.2;display:block">IIT Delhi</b><span style="font-size:9.5px;color:var(--mut)">Institution of Eminence</span></div>
+              </div>
+              <div style="position:absolute;bottom:14px;left:14px;z-index:1;color:#fff;font:800 22px/1 'Inter',sans-serif;letter-spacing:-.02em;text-shadow:0 1px 0 rgba(0,0,0,.1)">Alumni Connect</div>
+            </div>
+            <div style="padding:10px 14px;font-size:12px;color:var(--mut);background:#fff">Sign-in page &middot; left panel</div>
+          </div>
+
+          <!-- Mini sidebar preview -->
+          <div style="border-radius:12px;overflow:hidden;border:1px solid var(--line)">
+            <div style="padding:12px 14px;background:#fff;display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--line)">
+              <img src="iitd-logo.png" alt="" style="width:30px;height:30px;border-radius:7px;object-fit:contain;border:1px solid var(--line)">
+              <div><b style="font-size:12px;line-height:1.2;display:block">IIT Delhi</b><span style="font-size:9.5px;color:var(--p);font-weight:700;text-transform:uppercase;letter-spacing:.06em">Alumni Connect</span></div>
+            </div>
+            <div style="padding:9px 14px;background:var(--t1);font-size:11.5px">
+              <div style="font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:3px">Institution</div>
+              <b style="font-size:12px;display:block;line-height:1.3">Indian Institute of Technology Delhi</b>
+              <i style="font-size:11px;color:var(--mut);display:block;margin-top:2px">&ldquo;Tamso Ma Jyotirgamaya&rdquo;</i>
+            </div>
+            <div style="padding:10px 14px;font-size:12px;color:var(--mut);background:#fff">Sidebar &middot; every page</div>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:18px;justify-content:flex-end">
+          <button class="btn">Reset to defaults</button>
+          <button class="btn pri" style="min-width:160px">Save & Publish</button>
+        </div>
+      </div>
+    </div>
+  </main></div>
+</div>
+</div>
+
+<style>
+/* toast */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:10px 22px;border-radius:12px;font:600 13.5px "Inter",sans-serif;z-index:200;box-shadow:0 8px 32px rgba(0,0,0,.18);opacity:0;transition:all .35s cubic-bezier(.4,0,.2,1);pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* chat thread 2 */
+.chat-thread{display:none}.chat-thread.on{display:flex;flex-direction:column;flex:1}
+</style>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ── NAV MAP: link text → screen id ── */
+const NAV={
+  'home':'student-home','who to connect':'connect','chats':'chats',
+  'career':'career','dashboard':'','openings':'career',
+  'branding & photos':'admin-onboard','branding &amp; photos':'admin-onboard'
+};
+
+/* ── Show screen ── */
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const el=document.getElementById(id);if(el)el.classList.add('active');
+  /* sync preview bar */
+  document.querySelectorAll('.preview-bar button').forEach(b=>{
+    b.classList.toggle('active',b.textContent.trim()===({
+      'sign-in':'Sign In','student-home':'Student Home','connect':'Who to Connect',
+      'career':'Career','chats':'Chats','alumni-dash':'Alumni Dashboard',
+      'admin-dash':'Admin Dashboard','admin-onboard':'Admin Onboarding'
+    }[id]||''));
+  });
+  /* sync sidebar active states inside the target screen */
+  if(el){
+    el.querySelectorAll('.side-link').forEach(l=>{
+      const t=l.textContent.replace(/\d+/g,'').trim().toLowerCase();
+      const mapped=NAV[t];
+      l.classList.toggle('on', mapped===id || (!mapped && t==='dashboard' && (id==='admin-dash'||id==='alumni-dash'||id==='student-home')));
+    });
+  }
+  window.scrollTo(0,0);
+}
+
+/* ── Toast helper ── */
+function toast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;
+  t.classList.add('show');clearTimeout(t._t);
+  t._t=setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+/* ── Init all interactions ── */
+document.addEventListener('DOMContentLoaded',()=>{
+
+  /* 1. SIDEBAR NAV LINKS */
+  document.querySelectorAll('.side-link').forEach(link=>{
+    link.addEventListener('click',e=>{
+      e.preventDefault();
+      const text=link.textContent.replace(/\d+/g,'').trim().toLowerCase();
+      const screen=link.closest('.screen');
+      const isAdmin=screen&&(screen.id==='admin-dash'||screen.id==='admin-onboard');
+      const isAlumni=screen&&screen.id==='alumni-dash';
+
+      /* resolve target */
+      let target=NAV[text];
+      if(text==='dashboard'){
+        target=isAdmin?'admin-dash':isAlumni?'alumni-dash':'student-home';
+      }
+
+      if(target) show(target);
+      else toast('Section "'+link.textContent.replace(/\d+/g,'').trim()+'" — coming soon');
+    });
+  });
+
+  /* 2. ROLE SELECTOR on sign-in */
+  document.querySelectorAll('.seg3 button').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      btn.closest('.seg3').querySelectorAll('button').forEach(b=>b.classList.remove('on'));
+      btn.classList.add('on');
+    });
+  });
+
+  /* 3. SIGN-IN BUTTON → navigate based on role */
+  document.querySelectorAll('.go').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const seg=document.querySelector('.seg3');
+      if(!seg)return;
+      const active=seg.querySelector('button.on');
+      const role=active?active.textContent.trim().toLowerCase():'student';
+      if(role.includes('alumni')||role.includes('alumnus')) show('alumni-dash');
+      else if(role.includes('staff')||role.includes('admin')) show('admin-dash');
+      else show('student-home');
+    });
+  });
+
+  /* 4. SIGN-OUT BUTTONS */
+  document.querySelectorAll('.side-user button').forEach(btn=>{
+    if(btn.textContent.trim().toLowerCase()==='sign out'){
+      btn.addEventListener('click',()=>show('sign-in'));
+    }
+  });
+
+  /* 5. HERO CTA BUTTONS */
+  document.querySelectorAll('.hbtn').forEach(btn=>{
+    const text=btn.textContent.trim().toLowerCase();
+    btn.addEventListener('click',e=>{
+      e.preventDefault();
+      if(text.includes('mentor')||text.includes('find')) show('connect');
+      else if(text.includes('opening')||text.includes('post')) show('career');
+      else if(text.includes('branding')||text.includes('manage')) show('admin-onboard');
+      else toast('Action coming soon');
+    });
+  });
+
+  /* 6. TABS (Career: Internships / Jobs) */
+  document.querySelectorAll('.tabs').forEach(tabs=>{
+    const btns=tabs.querySelectorAll('button');
+    btns.forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        btns.forEach(b=>b.classList.remove('on'));
+        btn.classList.add('on');
+        /* swap career content labels */
+        const card=tabs.closest('main');
+        if(!card)return;
+        const opps=card.querySelectorAll('.opp');
+        const isJobs=btn.textContent.toLowerCase().includes('job');
+        if(opps.length>=3){
+          if(isJobs){
+            opps[0].querySelector('b').textContent='Senior Frontend Engineer';
+            opps[0].querySelectorAll('.mut')[0].textContent='Razorpay · Bangalore · Software';
+            opps[0].querySelector('p').textContent='Build payment UI components used by millions of merchants. React, TypeScript, micro-frontends.';
+            opps[0].querySelectorAll('.mut')[1].textContent='Posted by Sneha Iyer (Batch 2017) · Apply by 28 Feb 2027';
+            opps[1].querySelector('b').textContent='ML Engineer';
+            opps[1].querySelectorAll('.mut')[0].textContent='Google DeepMind · Bangalore · Data science';
+            opps[1].querySelector('p').textContent='Research and deploy large language models. PhD or equivalent experience preferred.';
+            opps[1].querySelectorAll('.mut')[1].textContent='Posted by Karan Bhatia (Batch 2015) · Apply by 15 Feb 2027';
+            opps[2].querySelector('b').textContent='Associate Consultant';
+            opps[2].querySelectorAll('.mut')[0].textContent='BCG · Mumbai · Consulting';
+            opps[2].querySelector('p').textContent='Work on digital transformation cases across BFSI and telecom. 0–2 years experience.';
+            opps[2].querySelectorAll('.mut')[1].textContent='Posted by Vikram Joshi (Batch 2016) · Apply by 10 Feb 2027';
+          }else{
+            opps[0].querySelector('b').textContent='Backend Engineering Intern';
+            opps[0].querySelectorAll('.mut')[0].textContent='Zomato · Bangalore · Software';
+            opps[0].querySelector('p').textContent='Work with the core orders team on microservice architecture. Mentor: a senior engineer from your own department.';
+            opps[0].querySelectorAll('.mut')[1].textContent='Posted by Rohit Malhotra (Batch 2018) · Apply by 15 Jan 2027';
+            opps[1].querySelector('b').textContent='Data Science Intern';
+            opps[1].querySelectorAll('.mut')[0].textContent='Flipkart · Bangalore · Data science';
+            opps[1].querySelector('p').textContent='Supply-chain forecasting. Strong Python and statistics required; ML experience a plus.';
+            opps[1].querySelectorAll('.mut')[1].textContent='Posted by Ananya Rao (Batch 2019) · Apply by 20 Jan 2027';
+            opps[2].querySelector('b').textContent='Strategy Consulting Intern';
+            opps[2].querySelectorAll('.mut')[0].textContent='McKinsey & Company · Delhi · Consulting';
+            opps[2].querySelector('p').textContent='Summer internship for pre-final year students. Case interviews in February.';
+            opps[2].querySelectorAll('.mut')[1].textContent='Posted by Vikram Joshi (Batch 2016) · Apply by 31 Jan 2027';
+          }
+        }
+      });
+    });
+  });
+
+  /* 7. CHIP FILTERS */
+  document.querySelectorAll('.chips').forEach(group=>{
+    group.querySelectorAll('.chip').forEach(chip=>{
+      chip.addEventListener('click',()=>{
+        /* if "All" chip, turn off others; otherwise toggle and turn off "All" */
+        const isAll=chip.textContent.toLowerCase().includes('all');
+        if(isAll){
+          group.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+          chip.classList.add('on');
+        }else{
+          group.querySelector('.chip').classList.remove('on');/* first = All */
+          chip.classList.toggle('on');
+          if(!group.querySelector('.chip.on')) group.querySelector('.chip').classList.add('on');
+        }
+      });
+    });
+  });
+
+  /* 8. CHAT THREAD SWITCHING */
+  const chatCard=document.querySelector('#chats .chat');
+  if(chatCard){
+    const msgArea=chatCard.querySelector('div[style*="flex-direction:column"]')||chatCard.children[1];
+    if(msgArea){
+      /* wrap existing content as thread 1 */
+      const header=msgArea.querySelector('div[style*="border-bottom"]');
+      const msgs=msgArea.querySelector('.msgs');
+      const send=msgArea.querySelector('.send');
+
+      /* create thread 2 container */
+      const t2=document.createElement('div');
+      t2.className='chat-thread';
+      t2.id='thread-kb';
+      t2.innerHTML=`
+        <div style="padding:12px 16px;border-bottom:1px solid var(--line)"><b style="font-size:14px">Karan Bhatia</b><div class="mut" style="font-size:12.5px">Quant Researcher · Citadel · Batch 2015</div></div>
+        <div class="msgs">
+          <div class="msg">Hey Arjun! I saw you're interested in quant finance. Happy to share my experience at Citadel.<small>Dec 19, 2:30 PM</small></div>
+          <div class="msg me">Hi Karan sir! Yes, I'm very curious about the quant path. What math background do I need?<small>Dec 19, 3:15 PM</small></div>
+          <div class="msg">Strong probability theory and stochastic calculus are essential. Linear algebra too. The interview process at Citadel focuses heavily on problem-solving speed.<small>Dec 19, 3:22 PM</small></div>
+        </div>
+        <div class="send"><input placeholder="Type a message…"><button class="btn sm pri">Send</button></div>`;
+
+      /* wrap existing content as thread 1 */
+      const t1=document.createElement('div');
+      t1.className='chat-thread on';
+      t1.id='thread-rm';
+      if(header)t1.appendChild(header);
+      if(msgs)t1.appendChild(msgs);
+      if(send)t1.appendChild(send);
+
+      msgArea.appendChild(t1);
+      msgArea.appendChild(t2);
+
+      /* thread click handlers */
+      chatCard.querySelectorAll('.th-item').forEach((item,i)=>{
+        item.addEventListener('click',()=>{
+          chatCard.querySelectorAll('.th-item').forEach(t=>t.classList.remove('on'));
+          item.classList.add('on');
+          document.querySelectorAll('.chat-thread').forEach(t=>t.classList.remove('on'));
+          const target=i===0?'thread-rm':'thread-kb';
+          const el=document.getElementById(target);
+          if(el)el.classList.add('on');
+        });
+      });
+    }
+  }
+
+  /* 9. JUMP-TO BUTTONS (student home) */
+  const jumpBtns=document.querySelectorAll('#student-home .card.soft .btn');
+  jumpBtns.forEach(btn=>{
+    const t=btn.textContent.trim().toLowerCase();
+    btn.addEventListener('click',()=>{
+      if(t.includes('doubt')) toast('Doubts section — coming soon');
+      else if(t.includes('opening')) show('career');
+      else if(t.includes('mentor')) show('connect');
+      else toast('Coming soon');
+    });
+  });
+
+  /* 10. ACTION BUTTONS with toast feedback */
+  document.querySelectorAll('.btn').forEach(btn=>{
+    if(btn.onclick||btn._wired)return;
+    const t=btn.textContent.trim().toLowerCase();
+    if(t==='edit profile'){btn._wired=1;btn.addEventListener('click',()=>toast('Profile editor — coming soon'));}
+    else if(t==='find people'){btn._wired=1;btn.addEventListener('click',()=>toast('AI matching in progress…'));}
+    else if(t==='accept'){btn._wired=1;btn.addEventListener('click',()=>{btn.textContent='Accepted ✓';btn.classList.remove('pri');btn.style.background='var(--okl)';btn.style.color='var(--ok)';btn.style.borderColor='var(--ok)';toast('Request accepted');});}
+    else if(t==='decline'){btn._wired=1;btn.addEventListener('click',()=>{btn.textContent='Declined';btn.style.opacity='.5';toast('Request declined');});}
+    else if(t==='open chat'){btn._wired=1;btn.addEventListener('click',()=>show('chats'));}
+    else if(t==='withdraw'){btn._wired=1;btn.addEventListener('click',()=>{btn.textContent='Withdrawn';btn.style.opacity='.5';toast('Request withdrawn');});}
+    else if(t==='request'){btn._wired=1;btn.addEventListener('click',()=>{btn.textContent='Requested ✓';btn.classList.remove('pri');btn.style.background='var(--okl)';btn.style.color='var(--ok)';btn.style.borderColor='var(--ok)';toast('Connection request sent');});}
+    else if(t==='answer'){btn._wired=1;btn.addEventListener('click',()=>toast('Answer editor — coming soon'));}
+    else if(t==='how to apply'){btn._wired=1;btn.addEventListener('click',()=>toast('Application details — coming soon'));}
+    else if(t==='review'){btn._wired=1;btn.addEventListener('click',()=>toast('Verification panel — coming soon'));}
+    else if(t==='open'){btn._wired=1;btn.addEventListener('click',()=>toast('Detail view — coming soon'));}
+    else if(t==='send reminder'){btn._wired=1;btn.addEventListener('click',()=>{btn.textContent='Reminder sent ✓';toast('Reminders sent to matched alumni');});}
+    else if(t==='manage list'){btn._wired=1;btn.addEventListener('click',()=>toast('Contribute list editor — coming soon'));}
+    else if(t==='save & publish'){btn._wired=1;btn.addEventListener('click',()=>{btn.textContent='Published ✓';btn.style.background='var(--ok)';btn.style.borderColor='var(--ok)';toast('Branding saved and published');setTimeout(()=>{btn.textContent='Save & Publish';btn.style.background='';btn.style.borderColor='';},2500);});}
+    else if(t==='reset to defaults'){btn._wired=1;btn.addEventListener('click',()=>toast('Reset to defaults — coming soon'));}
+    else if(t==='clear'){btn._wired=1;btn.addEventListener('click',()=>{const ta=btn.closest('.card')?.querySelector('textarea');if(ta)ta.value='';});}
+    else if(t==='send'&&btn.closest('.send')){btn._wired=1;btn.addEventListener('click',()=>{const inp=btn.closest('.send')?.querySelector('input');if(inp&&inp.value.trim()){const thread=btn.closest('.chat-thread')||btn.closest('.chat');const msgs=thread?.querySelector('.msgs');if(msgs){const m=document.createElement('div');m.className='msg me';m.innerHTML=inp.value.trim()+'<small>Just now</small>';msgs.appendChild(m);msgs.scrollTop=msgs.scrollHeight;inp.value='';}else toast('Message sent');}});}
+  });
+
+  /* 11. UPLOAD ZONES click feedback */
+  document.querySelectorAll('.upload-zone').forEach(zone=>{
+    zone.addEventListener('click',()=>toast('File browser would open here'));
+  });
+
+  /* 12. SIDE LOGO click → home */
+  document.querySelectorAll('.side-logo').forEach(logo=>{
+    logo.style.cursor='pointer';
+    logo.addEventListener('click',e=>{
+      e.preventDefault();
+      const screen=logo.closest('.screen');
+      const isAdmin=screen&&(screen.id==='admin-dash'||screen.id==='admin-onboard');
+      const isAlumni=screen&&screen.id==='alumni-dash';
+      show(isAdmin?'admin-dash':isAlumni?'alumni-dash':'student-home');
+    });
+  });
+});
+</script>
+</body>
+</html>

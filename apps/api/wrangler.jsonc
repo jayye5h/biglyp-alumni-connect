@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "alumni-connect-api",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-03-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "alumni-connect-db",
+      "database_id": "a1d86d38-3a15-47f7-8cb3-6d0ee6b6c7fb",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "UPLOADS_BUCKET",
+      "bucket_name": "alumni-connect-uploads"
+    }
+  ],
+  "vars": {
+    "NODE_ENV": "production",
+    "DEMO_MODE": "true",
+    "WEB_URL": "http://localhost:3000,https://alumni.biglyp.com,https://alumni-connect-web.floral-wildflower-cae5.workers.dev",
+    "EMAIL_FROM": "noreply@alumni.iitd.ac.in"
+  }
+  // Set secrets in Cloudflare Dashboard or via CLI (never commit secrets):
+  //   npx wrangler secret put JWT_SECRET --cwd apps/api
+  //   npx wrangler secret put RESEND_API_KEY --cwd apps/api   # optional while DEMO_MODE="true"
+}
